@@ -52,7 +52,7 @@
 
 ## 🗞️ News
 
-- `12/2026` 💻 Code released; four paper-final ExDA-Base checkpoints are under reproduction verification.
+- `12/2026` 💻 Code released; candidate ExDA-Base checkpoints are being matched against the paper tables.
 - `01/2026` 🎉 ExDA is accepted at **ICLR 2026**.
 
 ---
@@ -199,11 +199,11 @@ ${EXDA_DATA_ROOT}/weatherbench/
 
 ## 🔖 Checkpoints
 
-> **Release status:** the four ExDA-Base checkpoints corresponding to the paper's main benchmark tables pass strict
-> loading and forward-inference checks. Full benchmark reproduction is in progress; downloads will be enabled after
-> the reproduced metrics are checked against the paper. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for details.
+> **Release status:** candidate ExDA-Base checkpoints pass strict loading and forward-inference checks. Full benchmark
+> reproduction is in progress. A checkpoint will be released only after its per-task metrics reproduce the corresponding
+> paper table—not merely because its filename says `best` or `last`. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for details.
 
-| Setting | Config | Paper model | Paper-final epoch | Download |
+| Setting | Config | Paper model | First candidate | Download |
 |:--------|:-------|:-----------:|:-----------------:|:--------:|
 | 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Base (22.42M) | 129 | after verification |
 | 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Base (22.42M) | 149 | after verification |
