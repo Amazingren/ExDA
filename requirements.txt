@@ -1,0 +1,13 @@
+# Tested with Python 3.9, PyTorch 2.0.0 (CUDA 11.8) and Lightning 2.0.1;
+# newer versions (e.g. PyTorch 2.8 + Lightning 2.6) also work.
+torch>=2.0.0
+torchvision>=0.15.1
+lightning>=2.0.1
+einops
+numpy
+pillow
+pyyaml
+scikit-image
+tensorboard
+tqdm
+# Optional: pip install wandb  (then pass --wandb <project> to train.py)

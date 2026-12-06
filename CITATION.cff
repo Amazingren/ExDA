@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use ExDA in your research, please cite our ICLR 2026 paper."
+title: "ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration"
+type: software
+version: 1.0.0
+date-released: 2026-12-05
+url: "https://github.com/Amazingren/ExDA"
+repository-code: "https://github.com/Amazingren/ExDA"
+license: MIT
+authors:
+  - family-names: Ren
+    given-names: Bin
+  - family-names: Yang
+    given-names: Runyi
+  - family-names: Ma
+    given-names: Qi
+  - family-names: Zheng
+    given-names: Xu
+  - family-names: Liu
+    given-names: Mengyuan
+  - family-names: Paudel
+    given-names: Danda Pani
+  - family-names: Van Gool
+    given-names: Luc
+  - family-names: Cucchiara
+    given-names: Rita
+  - family-names: Sebe
+    given-names: Nicu
+preferred-citation:
+  type: conference-paper
+  title: "Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration"
+  authors:
+    - family-names: Ren
+      given-names: Bin
+    - family-names: Yang
+      given-names: Runyi
+    - family-names: Ma
+      given-names: Qi
+    - family-names: Zheng
+      given-names: Xu
+    - family-names: Liu
+      given-names: Mengyuan
+    - family-names: Paudel
+      given-names: Danda Pani
+    - family-names: Van Gool
+      given-names: Luc
+    - family-names: Cucchiara
+      given-names: Rita
+    - family-names: Sebe
+      given-names: Nicu
+  collection-title: "The Fourteenth International Conference on Learning Representations"
+  year: 2026

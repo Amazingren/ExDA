@@ -1,0 +1,31 @@
+# Composited degradations, CDD11 (Table 3): low-light, haze, rain, snow and their 11 combinations.
+model:                     # ExDA-Base (22.42M params)
+  dim: 48
+  num_blocks: [4, 6, 6, 8]
+  num_refinement_blocks: 4
+  heads: [1, 2, 4, 8]
+  ffn_expansion_factor: 2
+  bias: false
+  LayerNorm_type: WithBias
+
+train:
+  dataset: cdd11
+  epochs: 180
+  batch_size: 32
+  patch_size: 128
+  lr: 2.0e-4
+  warmup_epochs: 15
+  fft_loss_weight: 0.1
+  num_workers: 16
+  num_gpus: 1
+  cdd11_dir: ${EXDA_DATA_ROOT}/cdd11/
+
+test:
+  setting: cdd11
+  cdd11_dir: ${EXDA_DATA_ROOT}/cdd11/
+
+experiment:
+  name: exda_cdd11
+  ckpt_dir: ckpts/
+  save_every_n_epochs: 5
+  seed: 0

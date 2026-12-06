@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+
+.env
+.venv/
+venv/
+
+# Data, checkpoints, logs and outputs
+datasets/
+ckpts/
+logs/
+lightning_logs/
+wandb/
+results/
+outputs/
+*.ckpt
+*.pth
+*.log
+
+.idea/
+.vscode/

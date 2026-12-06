@@ -1,0 +1,37 @@
+# 3-degradation setting (Table 1): denoising (BSD68, sigma 15/25/50), deraining (Rain100L), dehazing (SOTS).
+model:                     # ExDA-Base (22.42M params)
+  dim: 48
+  num_blocks: [4, 6, 6, 8]
+  num_refinement_blocks: 4
+  heads: [1, 2, 4, 8]
+  ffn_expansion_factor: 2
+  bias: false
+  LayerNorm_type: WithBias
+
+train:
+  dataset: all_in_one
+  de_types: [denoise_15, denoise_25, denoise_50, derain, dehaze]
+  epochs: 130
+  batch_size: 32
+  patch_size: 128
+  lr: 2.0e-4
+  warmup_epochs: 15
+  fft_loss_weight: 0.1
+  num_workers: 16
+  num_gpus: 1
+  data_file_dir: ./data_dir/
+  denoise_dir: ${EXDA_DATA_ROOT}/Train/Denoise/
+  derain_dir: ${EXDA_DATA_ROOT}/Train/Derain/
+  dehaze_dir: ${EXDA_DATA_ROOT}/Train/Dehaze/
+
+test:
+  setting: 3deg
+  denoise_dir: ${EXDA_DATA_ROOT}/test/denoise/bsd68/
+  derain_dir: ${EXDA_DATA_ROOT}/test/derain/Rain100L/
+  dehaze_dir: ${EXDA_DATA_ROOT}/test/dehaze/SOTS/
+
+experiment:
+  name: exda_3deg
+  ckpt_dir: ckpts/
+  save_every_n_epochs: 5
+  seed: 0
