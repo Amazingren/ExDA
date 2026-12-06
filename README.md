@@ -52,7 +52,7 @@
 
 ## 🗞️ News
 
-- `12/2026` 💻 Code and official Tiny/Small/Base checkpoints released.
+- `12/2026` 💻 Code released; four paper-final ExDA-Base checkpoints are under reproduction verification.
 - `01/2026` 🎉 ExDA is accepted at **ICLR 2026**.
 
 ---
@@ -199,15 +199,16 @@ ${EXDA_DATA_ROOT}/weatherbench/
 
 ## 🔖 Checkpoints
 
-> **Release status:** all 12 official Tiny, Small and Base checkpoints pass strict loading and forward-inference
-> smoke tests with this repository. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for archive paths, verification scope and SHA-256 checksums.
+> **Release status:** the four ExDA-Base checkpoints corresponding to the paper's main benchmark tables pass strict
+> loading and forward-inference checks. Full benchmark reproduction is in progress; downloads will be enabled after
+> the reproduced metrics are checked against the paper. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for details.
 
-| Setting | Config | Available sizes | Download |
-|:--------|:-------|:---------------:|:--------:|
-| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
-| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
-| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
-| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
+| Setting | Config | Paper model | Paper-final epoch | Download |
+|:--------|:-------|:-----------:|:-----------------:|:--------:|
+| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Base (22.42M) | 129 | after verification |
+| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Base (22.42M) | 149 | after verification |
+| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | Base (22.42M) | 179 | after verification |
+| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | Base (22.42M) | 129 | after verification |
 
 Put the downloaded files under [`pretrained/`](pretrained). Both the released `.pth` weights and the Lightning
 `.ckpt` files produced by `train.py` can be passed to `--ckpt`.
@@ -221,10 +222,6 @@ python test.py --config configs/3deg.yaml         --ckpt pretrained/exda_3deg.pt
 python test.py --config configs/5deg.yaml         --ckpt pretrained/exda_5deg.pth
 python test.py --config configs/cdd11.yaml        --ckpt pretrained/exda_cdd11.pth
 python test.py --config configs/weatherbench.yaml --ckpt pretrained/exda_weatherbench.pth
-
-# Tiny and Small use the same benchmark config with an explicit size preset:
-python test.py --config configs/3deg.yaml --model_size tiny \
-  --ckpt pretrained/exda_3deg_tiny.pth
 ```
 
 Add `--save_images` to store the restored images. Per-task PSNR/SSIM (computed on full RGB images) and their
