@@ -88,6 +88,8 @@ def main():
     parser.add_argument('--output_dir', type=str, default=None, help='Default: results/<experiment name>')
     parser.add_argument('--save_images', action='store_true', help='Save restored images to output_dir')
     parser.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu')
+    parser.add_argument('--model_size', choices=('tiny', 'small', 'base'), default=None,
+                        help='Official model size preset (default: model section in config)')
     args = parser.parse_args()
 
     np.random.seed(0)
@@ -96,11 +98,14 @@ def main():
     config = load_config(args.config)
     test_cfg = config['test']
     setting = test_cfg['setting']
-    output_dir = Path(args.output_dir or os.path.join('results', config['experiment']['name']))
+    run_name = config['experiment']['name']
+    if args.model_size not in (None, 'base'):
+        run_name = f"{run_name}_{args.model_size}"
+    output_dir = Path(args.output_dir or os.path.join('results', run_name))
     output_dir.mkdir(parents=True, exist_ok=True)
 
     device = torch.device(args.device)
-    model = build_model(config['model'])
+    model = build_model(config['model'], args.model_size)
     load_weights(model, args.ckpt, strict=True)
     model = model.to(device).eval()
 

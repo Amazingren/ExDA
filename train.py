@@ -25,10 +25,10 @@ from utils.schedulers import LinearWarmupCosineAnnealingLR
 class ExDAModel(pl.LightningModule):
     """Lightning wrapper. The network lives in `self.net`, so checkpoint keys are `net.*`."""
 
-    def __init__(self, config):
+    def __init__(self, config, model_size=None):
         super().__init__()
         self.config = config
-        self.net = build_model(config['model'])
+        self.net = build_model(config['model'], model_size)
         self.loss_fn = nn.L1Loss()
         self.aux_fn = FFTLoss(loss_weight=config['train']['fft_loss_weight'])
 
@@ -83,6 +83,8 @@ def main():
     parser.add_argument('--config', type=str, required=True, help='Path to a config in configs/')
     parser.add_argument('--resume', type=str, default=None, help='Lightning checkpoint to resume training from')
     parser.add_argument('--wandb', type=str, default=None, help='W&B project name (default: TensorBoard)')
+    parser.add_argument('--model_size', choices=('tiny', 'small', 'base'), default=None,
+                        help='Official model size preset (default: model section in config)')
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -91,15 +93,18 @@ def main():
 
     pl.seed_everything(exp_cfg.get('seed', 0), workers=True)
 
-    ckpt_dir = os.path.join(exp_cfg['ckpt_dir'], exp_cfg['name'])
+    run_name = exp_cfg['name']
+    if args.model_size not in (None, 'base'):
+        run_name = f"{run_name}_{args.model_size}"
+    ckpt_dir = os.path.join(exp_cfg['ckpt_dir'], run_name)
     os.makedirs(ckpt_dir, exist_ok=True)
 
     if args.wandb:
-        logger = WandbLogger(project=args.wandb, name=exp_cfg['name'])
+        logger = WandbLogger(project=args.wandb, name=run_name)
     else:
-        logger = TensorBoardLogger(save_dir="logs/", name=exp_cfg['name'])
+        logger = TensorBoardLogger(save_dir="logs/", name=run_name)
 
-    model = ExDAModel(config)
+    model = ExDAModel(config, args.model_size)
     n_params = sum(p.numel() for p in model.net.parameters()) / 1e6
     print(f"ExDA parameters: {n_params:.2f}M")
 

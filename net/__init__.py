@@ -1,8 +1,33 @@
 from net.exda import ExDA
 
 
-def build_model(model_cfg):
-    """Build ExDA from the `model` section of a config file."""
+MODEL_VARIANTS = {
+    'tiny': {
+        'dim': 26,
+        'num_blocks': [3, 5, 5, 7],
+        'num_refinement_blocks': 3,
+    },
+    'small': {
+        'dim': 32,
+        'num_blocks': [4, 6, 6, 8],
+        'num_refinement_blocks': 3,
+    },
+    'base': {
+        'dim': 48,
+        'num_blocks': [4, 6, 6, 8],
+        'num_refinement_blocks': 4,
+    },
+}
+
+
+def build_model(model_cfg, model_size=None):
+    """Build ExDA from a config, optionally applying an official size preset."""
+    model_cfg = dict(model_cfg)
+    if model_size is not None:
+        if model_size not in MODEL_VARIANTS:
+            raise ValueError(f"Unknown model size: {model_size}. Choose from {tuple(MODEL_VARIANTS)}")
+        model_cfg.update(MODEL_VARIANTS[model_size])
+
     return ExDA(
         inp_channels=model_cfg.get('inp_channels', 3),
         out_channels=model_cfg.get('out_channels', 3),
@@ -16,4 +41,4 @@ def build_model(model_cfg):
     )
 
 
-__all__ = ['ExDA', 'build_model']
+__all__ = ['ExDA', 'MODEL_VARIANTS', 'build_model']

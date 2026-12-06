@@ -52,7 +52,7 @@
 
 ## 🗞️ News
 
-- `12/2026` 💻 Code released; official checkpoints are under final verification.
+- `12/2026` 💻 Code and official Tiny/Small/Base checkpoints released.
 - `01/2026` 🎉 ExDA is accepted at **ICLR 2026**.
 
 ---
@@ -77,7 +77,15 @@ degradation context. ExDA adds two minimal, backbone-agnostic fixes inside the a
   `Out = Attn[:, :, :C] + α · Attn[:, :, C:]` with a learnable `α` initialised to 0.1.
 
 Both changes live in `Attention` in [`net/exda.py`](net/exda.py); the rest of the 4-level U-shaped backbone is unchanged.
-ExDA-Base has **22.42M** parameters and 109G FLOPs (224×224).
+The official family uses one implementation with three size presets:
+
+| Model | Width | Blocks | Refinement | Params |
+|:------|:-----:|:------:|:----------:|:------:|
+| ExDA-Tiny | 26 | 3 / 5 / 5 / 7 | 3 | 5.83M |
+| ExDA-Small | 32 | 4 / 6 / 6 / 8 | 3 | 10.05M |
+| ExDA-Base | 48 | 4 / 6 / 6 / 8 | 4 | 22.42M |
+
+ExDA-Base has 109G FLOPs at 224×224 resolution.
 
 ---
 
@@ -191,15 +199,15 @@ ${EXDA_DATA_ROOT}/weatherbench/
 
 ## 🔖 Checkpoints
 
-> **Release status:** the official Base checkpoints are undergoing strict-load and benchmark verification.
-> Versioned downloads and SHA-256 checksums will be added shortly; no retraining is required.
+> **Release status:** all 12 official Tiny, Small and Base checkpoints pass strict loading and forward-inference
+> smoke tests with this repository. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for archive paths, verification scope and SHA-256 checksums.
 
-| Setting | Config | Params | Download |
-|:--------|:-------|:------:|:--------:|
-| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | 22.42M | coming soon |
-| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | 22.42M | coming soon |
-| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | 22.42M | coming soon |
-| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | 22.42M | coming soon |
+| Setting | Config | Available sizes | Download |
+|:--------|:-------|:---------------:|:--------:|
+| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
+| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
+| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
+| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | Tiny / Small / Base | [Google Drive](https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing) |
 
 Put the downloaded files under [`pretrained/`](pretrained). Both the released `.pth` weights and the Lightning
 `.ckpt` files produced by `train.py` can be passed to `--ckpt`.
@@ -213,6 +221,10 @@ python test.py --config configs/3deg.yaml         --ckpt pretrained/exda_3deg.pt
 python test.py --config configs/5deg.yaml         --ckpt pretrained/exda_5deg.pth
 python test.py --config configs/cdd11.yaml        --ckpt pretrained/exda_cdd11.pth
 python test.py --config configs/weatherbench.yaml --ckpt pretrained/exda_weatherbench.pth
+
+# Tiny and Small use the same benchmark config with an explicit size preset:
+python test.py --config configs/3deg.yaml --model_size tiny \
+  --ckpt pretrained/exda_3deg_tiny.pth
 ```
 
 Add `--save_images` to store the restored images. Per-task PSNR/SSIM (computed on full RGB images) and their
@@ -227,6 +239,9 @@ python train.py --config configs/3deg.yaml            # 130 epochs
 python train.py --config configs/5deg.yaml            # 150 epochs
 python train.py --config configs/cdd11.yaml
 python train.py --config configs/weatherbench.yaml
+
+# Train another official size preset:
+python train.py --config configs/3deg.yaml --model_size small
 ```
 
 All models are trained on a single GPU with batch size 32, 128×128 patches, AdamW (lr 2e-4), 15 warm-up epochs
@@ -238,6 +253,8 @@ followed by cosine decay, and an L1 + 0.1 × Fourier loss. Checkpoints are writt
 - Export a compact release file from a training checkpoint:
   ```bash
   python tools/convert_ckpt.py ckpts/exda_3deg/last.ckpt pretrained/exda_3deg.pth --config configs/3deg.yaml
+  python tools/convert_ckpt.py ckpts/exda_3deg_tiny/last.ckpt pretrained/exda_3deg_tiny.pth \
+    --config configs/3deg.yaml --model_size tiny
   ```
 
 ---
@@ -301,12 +318,12 @@ If you find this work useful, please consider citing:
 
 ```bibtex
 @inproceedings{ren2026rethinking,
-  title     = {Rethinking Expressivity and Degradation-Awareness in Attention for
-               All-in-One Blind Image Restoration},
-  author    = {Ren, Bin and Yang, Runyi and Ma, Qi and Zheng, Xu and Liu, Mengyuan and
-               Paudel, Danda Pani and Van Gool, Luc and Cucchiara, Rita and Sebe, Nicu},
-  booktitle = {The Fourteenth International Conference on Learning Representations (ICLR)},
-  year      = {2026}
+  title={Rethinking expressivity and degradation-awareness in attention for all-in-one blind image restoration},
+  author={Ren, Bin and Yang, Runyi and Ma, Qi and Zheng, Xu and Liu, Mengyuan and Paudel, Danda Pani and Van Gool, Luc and Cucchiara, Rita and Sebe, Nicu},
+  booktitle={International Conference on Learning Representations},
+  volume={2026},
+  pages={35910--35935},
+  year={2026}
 }
 ```
 

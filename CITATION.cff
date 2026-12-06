@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use ExDA in your research, please cite our ICLR 2026 paper."
-title: "ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration"
+title: "Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration"
 type: software
 version: 1.0.0
 date-released: 2026-12-05
@@ -48,5 +48,8 @@ preferred-citation:
       given-names: Rita
     - family-names: Sebe
       given-names: Nicu
-  collection-title: "The Fourteenth International Conference on Learning Representations"
+  collection-title: "International Conference on Learning Representations"
+  volume: "2026"
+  start: 35910
+  end: 35935
   year: 2026
