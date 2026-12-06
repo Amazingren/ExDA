@@ -31,7 +31,7 @@ test:
   setting: 5deg
   denoise_dir: ${EXDA_DATA_ROOT}/test/denoise/bsd68/
   derain_dir: ${EXDA_DATA_ROOT}/test/derain/Rain100L/
-  dehaze_dir: ${EXDA_DATA_ROOT}/test/dehaze/SOTS/
+  dehaze_dir: ${EXDA_DATA_ROOT}/test/dehaze/
   deblur_dir: ${EXDA_DATA_ROOT}/test/deblur/gopro/
   enhance_dir: ${EXDA_DATA_ROOT}/test/enhance/lol/
 

@@ -28,7 +28,7 @@ test:
   setting: 3deg
   denoise_dir: ${EXDA_DATA_ROOT}/test/denoise/bsd68/
   derain_dir: ${EXDA_DATA_ROOT}/test/derain/Rain100L/
-  dehaze_dir: ${EXDA_DATA_ROOT}/test/dehaze/SOTS/
+  dehaze_dir: ${EXDA_DATA_ROOT}/test/dehaze/
 
 experiment:
   name: exda_3deg

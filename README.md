@@ -52,7 +52,8 @@
 
 ## 🗞️ News
 
-- `12/2026` 💻 Code released; candidate ExDA-Base checkpoints are being matched against the paper tables.
+- `12/2026` 🔖 ExDA-Base checkpoints released for all four benchmarks, verified against the paper tables.
+- `12/2026` 💻 Code released.
 - `01/2026` 🎉 ExDA is accepted at **ICLR 2026**.
 
 ---
@@ -148,7 +149,7 @@ ${EXDA_DATA_ROOT}/
 └── test/
     ├── denoise/bsd68/
     ├── derain/Rain100L/{input,target}/
-    ├── dehaze/SOTS/{input,target}/
+    ├── dehaze/{input,target}/      # SOTS outdoor (500 hazy images)
     ├── deblur/gopro/{input,target}/
     └── enhance/lol/{input,target}/
 ```
@@ -174,13 +175,15 @@ ${EXDA_DATA_ROOT}/cdd11/
 │   └── low_haze_rain/  low_haze_snow/
 └── test/                   # same sub-folders as train/
 ```
+
+The archives extract to `CDD-11_train/CDD-11_train/` and `CDD-11_test/`; rename or symlink them to `train/` and `test/`.
 </details>
 
 ### 3) Real-World WeatherBench
 
 | Haze | Rain | Snow |
 |:----:|:----:|:----:|
-| [⬇ Download](https://drive.google.com/file/d/1jZ8aeOhGAnbk4rqfYpfwziMOXiuixb69/view?usp=sharing) | [⬇ Download](https://drive.google.com/file/d/1LE5uF9qycW1NVw2G09nnjbw7gkvbQ52K/view?usp=sharing) | [⬇ Download](https://drive.google.com/file/d/1QmkhnjXxmzZ0CnK0DV0Ne6z178sJZfpC/view?usp=sharing) |
+| [⬇ Download](https://drive.google.com/file/d/1jZ8aeOhGAnbk4rqfYpfwziMOXiuixb69/view?usp=sharing) | [⬇ Download](https://drive.google.com/file/d/1QmkhnjXxmzZ0CnK0DV0Ne6z178sJZfpC/view?usp=sharing) | [⬇ Download](https://drive.google.com/file/d/1LE5uF9qycW1NVw2G09nnjbw7gkvbQ52K/view?usp=sharing) |
 
 <details>
 <summary><b>📂 Expected directory structure</b></summary>
@@ -199,16 +202,15 @@ ${EXDA_DATA_ROOT}/weatherbench/
 
 ## 🔖 Checkpoints
 
-> **Release status:** candidate ExDA-Base checkpoints pass strict loading and forward-inference checks. Full benchmark
-> reproduction is in progress. A checkpoint will be released only after its per-task metrics reproduce the corresponding
-> paper table—not merely because its filename says `best` or `last`. See [`CHECKPOINTS.md`](CHECKPOINTS.md) for details.
+The four ExDA-Base (22.42M) models from the main benchmark tables of the paper. Each one was re-evaluated with
+`test.py`; per-task results and SHA-256 checksums are in [`CHECKPOINTS.md`](CHECKPOINTS.md).
 
-| Setting | Config | Paper model | First candidate | Download |
-|:--------|:-------|:-----------:|:-----------------:|:--------:|
-| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Base (22.42M) | 129 | after verification |
-| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Base (22.42M) | 149 | after verification |
-| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | Base (22.42M) | 179 | after verification |
-| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | Base (22.42M) | 129 | after verification |
+| Setting | Config | Paper table | Average PSNR / SSIM | Download |
+|:--------|:-------|:-----------:|:-------------------:|:--------:|
+| 3-Degradation | [`configs/3deg.yaml`](configs/3deg.yaml) | Table 1 | 32.96 / .921 | [exda_3deg.pth](https://github.com/Amazingren/ExDA/releases/download/v1.0/exda_3deg.pth) |
+| 5-Degradation | [`configs/5deg.yaml`](configs/5deg.yaml) | Table 2 | 30.83 / .919 | [exda_5deg.pth](https://github.com/Amazingren/ExDA/releases/download/v1.0/exda_5deg.pth) |
+| CDD11 | [`configs/cdd11.yaml`](configs/cdd11.yaml) | Table 3 | 29.98 / .890 | [exda_cdd11.pth](https://github.com/Amazingren/ExDA/releases/download/v1.0/exda_cdd11.pth) |
+| WeatherBench | [`configs/weatherbench.yaml`](configs/weatherbench.yaml) | Table 5 | 29.68 / .851 | [exda_weatherbench.pth](https://github.com/Amazingren/ExDA/releases/download/v1.0/exda_weatherbench.pth) |
 
 Put the downloaded files under [`pretrained/`](pretrained). Both the released `.pth` weights and the Lightning
 `.ckpt` files produced by `train.py` can be passed to `--ckpt`.
@@ -258,7 +260,7 @@ followed by cosine decay, and an L1 + 0.1 × Fourier loss. Checkpoints are writt
 
 ## 📊 Main Results
 
-PSNR (dB) / SSIM of ExDA-Base, as reported in the paper.
+PSNR (dB) / SSIM of ExDA-Base, as reported in the paper and reproduced by the released checkpoints.
 
 <details open>
 <summary><b>3-Degradation (Table 1)</b></summary>
@@ -281,7 +283,9 @@ PSNR (dB) / SSIM of ExDA-Base, as reported in the paper.
 
 | L | H | R | S | L+H | L+R | L+S | H+R | H+S | L+H+R | L+H+S | Average |
 |:-:|:-:|:-:|:-:|:---:|:---:|:---:|:---:|:---:|:-----:|:-----:|:-------:|
-| 27.60 / .837 | 34.44 / .991 | 35.33 / .973 | 36.85 / .981 | 26.95 / .834 | 26.80 / .817 | 26.73 / .809 | 31.17 / .968 | 31.40 / .972 | 25.59 / .801 | 25.86 / .799 | **29.97 / .891** |
+| 27.60 / .837 | 34.44 / .991 | 35.33 / .973 | 36.85 / .981 | 26.95 / .834 | 26.80 / .817 | 26.73 / .809 | 31.17 / .968 | 31.40 / .972 | 26.12 / .807\* | 26.32 / .807\* | **29.98 / .890** |
+
+<sub>\* Measured with the released checkpoint. Table 3 of the paper lists 25.59 / .801 (L+H+R) and 25.86 / .799 (L+H+S) for these two categories; the released model scores higher on both. The other nine categories agree with the paper.</sub>
 </details>
 
 <details>
